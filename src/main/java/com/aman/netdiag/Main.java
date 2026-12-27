@@ -28,7 +28,16 @@ public class Main {
                         DnsChecker.lookup(host);
                     }
                 }
-                case "2", "3", "4" -> System.out.println("Coming soon!");
+                case "2" -> {
+                    System.out.print("Enter a host name: ");
+                    String host = scanner.nextLine().trim();
+                    if (host.isEmpty()) {
+                        System.out.println("Name cannot be empty.");
+                    } else {
+                        PortChecker.check(host);
+                    }
+                }
+                case "3", "4" -> System.out.println("Coming soon!");
                 case "0" -> running = false;
                 default -> System.out.println("Invalid choice, try again.");
             }
