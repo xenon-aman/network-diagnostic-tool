@@ -46,7 +46,15 @@ public class Main {
                         PingChecker.ping(host);
                     }
                 }
-                case "4" -> System.out.println("Coming soon!");
+                case "4" -> {
+                    System.out.print("Enter a host name: ");
+                    String host = scanner.nextLine().trim();
+                    if (host.isEmpty() || host.startsWith("-")) {
+                        System.out.println("Enter a valid name.");
+                    } else {
+                        Diagnosis.run(host);
+                    }
+                }
                 case "0" -> running = false;
                 default -> System.out.println("Invalid choice, try again.");
             }
